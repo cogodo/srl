@@ -1,0 +1,1 @@
+# visualizer for the game, prob use a lib + interfaces with my impl
