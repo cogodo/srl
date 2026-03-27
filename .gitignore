@@ -172,3 +172,13 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+wandb/
+
+# Weights & Biases (extra local artifacts)
+.wandb/
+wandb-debug.log
+wandb-debug-internal.log
+
+# RL training outputs
+checkpoints/

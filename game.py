@@ -1,5 +1,6 @@
 import numpy as np
 from enum import Enum
+# from numba import njit
 
 
 # every other for convenient math
@@ -54,17 +55,19 @@ class Solitaire():
         self.waste[self.waste_top + 1:self.waste_top + 1 + n] = cards
         self.waste_top += n
 
+    # @njit
     def get_legal_moves(self):
+        #TODO consider caching ops + putting it all in np vecs
         legal_moves = set()
         empty_piles = np.where(self.tableau[:, 0] == -1)[0]
 
         # case 1: waste card can go into the foundation
         if self.waste_top >= 0 and self.waste[self.waste_top] != -1 and self.foundations[self.waste[self.waste_top] // 13] == self.waste[self.waste_top] % 13 - 1:
-            legal_moves.add(("waste_to_foundation"))
+            legal_moves.add(("waste_to_foundation",))
 
         # case 2: we can deal / reset stock
         if self.stock_top >= 0 or self.waste_top >= 0:
-            legal_moves.add(("deal"))
+            legal_moves.add(("deal",))
 
         # case 3: can put waste card onto tableau
         if self.waste_top >= 0:

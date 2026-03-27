@@ -31,9 +31,9 @@ class SolitaireEnv(Env):
 
 
         if "to_foundation" in self.idx_to_move[action][0]:
-            reward += 1
+            reward += 2
         if self.idx_to_move[action][0] == "foundation_to_tableau":
-            reward -= 3
+            reward -= 1
 
         terminated = False
 
